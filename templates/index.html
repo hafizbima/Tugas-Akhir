@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block head %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="class-container">
+        <h3>KATA YANG SERING MUNCUL KATEGORI BIDANG</h3>
+        <div class="image-container">
+            <img src="{{ url_for('static', filename='images/word_cloud_bidang.jpeg') }}" alt="Kata Kategori Bidang" class="dashboard-image">
+        </div>
+        <h4>Pada kelas bidang, kata yang sering muncul yaitu semester dan diikuti telkom dan kampus</h4>
+    </div>
+        
+    <div class="class-container">
+        <h3>KATA YANG SERING MUNCUL KATEGORI NON BIDANG</h3>
+        <div class="image-container">
+            <img src="{{ url_for('static', filename='images/word_cloud_non_bidang.jpeg') }}" alt="Kata Kategori Non Bidang" class="dashboard-image">
+        </div>
+        <h4>Pada kelas non bidang, kata yang sering muncul yaitu teman dan diikuti kata kost dan bandung</h4>
+    </div>
+</div>
+{% endblock %}

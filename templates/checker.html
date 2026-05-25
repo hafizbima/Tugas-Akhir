@@ -1,0 +1,96 @@
+{% extends 'base.html' %}
+{% block title %}Text Checker -{% endblock %}
+{% block head %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/checker.css') }}">
+{% endblock %}
+{% block content %}
+<!-- <div class="main">
+    <h2>Text Checker</h2>
+    <input class="check" type="text" name="checker" id="checker" placeholder="Masukkan Teks Di Sini">
+    <button class="submit-button" id="submit">Periksa Teks</button>
+    <p class="output" id="out"></p>
+    <p class="result" id="bidang-result"></p>
+</div>
+<script>
+    // Daftar kata-kata bidang
+    const bidang_words = [
+        "alumni", "algoritma", "bimbingan", "bisnis", "cumlaude", "desain", 
+        "dicoding", "dispen", "dispensasi", "dosen", "dosen wali", "doswal", 
+        "dosbing", "dospem", "dkv", "ekonomi", "ekuivalensi", "eprt", 
+        "fakultas", "FIK", "FKB", "ielts", "igracias", "ijazah", "interior", 
+        "ipk", "jurnal", "jurusan", "kaprodi", "kelas", "kip", "kkn", "krs", 
+        "ktm", "kampus", "mahasiswa", "maintenance", "matematika", "mata kuliah", 
+        "matkul", "mbti", "mytelyu", "nilai", "nim", "oplib", "open library", 
+        "pembelajaran", "pengacara", "pkkmb", "presentasi", "prodi", "proposal", 
+        "prs", "perpustakaan", "ptn", "revisi", "revisian", "semester", "sertif", 
+        "sertifikat", "sertifikasi", "skripsi", "sains", "sidang", "surat aktif", 
+        "sinta", "tak", "t4k", "telkom", "teknologi", "toefl", "TOEFL", "toss", 
+        "turnitin", "tugas akhir", "tugas besar", "ukm", "ukt", 
+        "unit kegiatan mahasiswa", "webinar", "wisuda", "website", "ypt", 
+        "yayasan", "pendidikan"
+    ];
+
+    // Fungsi label_bidang (mirip dengan fungsi Python yang diberikan)
+    function label_bidang(teks) {
+        teks = String(teks).toLowerCase();
+        
+        for (const word of bidang_words) {
+            // Membuat regex untuk mencari kata dengan batas kata
+            const regex = new RegExp('\\b' + word + '\\b', 'i');
+            if (regex.test(teks)) {
+                return 'bidang';
+            }
+        }
+        return 'non bidang';
+    }
+
+    const text = document.getElementById('checker');
+    const button = document.getElementById('submit');
+    const out = document.getElementById('out');
+    const bidangResult = document.getElementById('bidang-result');
+    
+    function fun1() {
+        const inputText = text.value;
+        out.innerHTML = inputText;
+        
+        // Menambahkan hasil kategorisasi bidang
+        const kategori = label_bidang(inputText);
+        bidangResult.innerHTML = "Kategori: <strong>" + kategori + "</strong>";
+        
+        // Mengubah warna hasil berdasarkan kategori
+        if (kategori === 'bidang') {
+            bidangResult.className = 'result bidang';
+        } else {
+            bidangResult.className = 'result non-bidang';
+        }
+    }
+    
+    button.addEventListener('click', fun1);
+</script> -->
+
+<div class="container">
+        <h1>Simulasi Klasifikasi Teks</h1>
+
+        <form method="POST" action="/checker">
+            <textarea name="text_input" placeholder="Masukkan kalimat di sini..." required>{{ user_input }}</textarea>
+            <button type="submit">Klasifikasi</button>
+        </form>
+
+        {% if prediction %}
+            <div class="result">
+                <h2>Hasil Prediksi:</h2>
+                <p class="prediksi">Kategori: <strong>{{ prediction }}</strong></p>
+                <!-- <h3>Probabilitas:</h3>
+                <ul>
+                    {% for label, prob in probabilities.items() %}
+                        <li>{{ label }}: {{ prob }}</li>
+                    {% endfor %}
+                </ul> -->
+            </div>
+        {% endif %}
+    </div>
+
+
+
+
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block head %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/validation.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="eval">
+        <div class="img-card">
+            <img src="{{url_for('static', filename='images/DIAGRAM_BATANG.png')}}" alt="">
+        </div>
+        <h3>Akurasi tertinggi yang dapat dihasilkan oleh model yaitu sebesar 87.27% dari rasio 90:10. Sedangkan untuk akurasi lainnya, akurasi yang didapatkan dari rasio 65:35 sebesar 79.32%, rasio 70:30 sebesar 81.10%, dan rasio 80:20 sebesar 84.93%. </h3>
+    </div>
+    <div class="matrix">
+        <div class="conf">
+            <p>RASIO 65:35</p>
+            <img src="{{url_for('static', filename='images/CF6535.png')}}" alt="">
+        </div>
+        <div class="conf">
+            <p>RASIO 70:30</p>
+            <img src="{{url_for('static', filename='images/CF7030.png')}}" alt="">
+        </div>
+        <div class="conf">
+            <p>RASIO 80:20</p>
+            <img src="{{url_for('static', filename='images/CF8020.png')}}" alt="">
+        </div>
+        <div class="conf">
+            <p>RASIO 90:10</p>
+            <img src="{{url_for('static', filename='images/CF9010.png')}}" alt="">
+        </div>
+    </div>
+</div>
+{% endblock %}

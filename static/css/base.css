@@ -1,0 +1,54 @@
+html, body {
+    height: 100%;
+    margin: 0;
+}
+
+body{
+    align-items: center;
+    /* align-content: center; */
+}
+
+.navigation {
+    height: 110px;
+    width: 100%;
+    background-color: grey;
+    margin: 0;
+    padding: 0;
+    justify-content: center;
+    align-content: center;
+}
+
+.box{
+    height: 90px;
+    width: 238px;
+    background-color: #929292;
+    border-radius: 15px;
+    text-align: center;
+    align-content: center;
+    justify-content: center;
+    font-family: sans-serif;
+    text-align: center;
+    border: 2px solid black;
+}
+
+.box:hover{
+    background-color: white;
+}
+
+.navigation {
+    height: 110px;
+    width: 100%;
+    background-color: grey;
+    margin: 0;
+    padding: 0;
+    justify-content: center;
+    align-content: center;
+}
+
+.flex{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 150px;
+}
